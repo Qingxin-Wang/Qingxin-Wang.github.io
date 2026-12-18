@@ -1,16 +1,14 @@
 ---
 layout: page
-title: Efficient Whole-Body MPC for Aerial Manipulation
-description: Unified whole-body control with sim-to-real deployment validation
+title: Whole-Body MPC for Aerial Manipulation
+description: Early prototype notes on coupled simulation, PX4 integration and flight tests without the arm.
 img: "assets/img/Aerial Manipulation.jpg"
 importance: 1
 category: work
 related_publications: false
 ---
 
-# 🚁 Efficient Whole-Body MPC for Aerial Manipulation
-
-> **Project Overview:** A unified, end-effector-centric Whole-Body MPC framework for aerial manipulators. By modeling the UAV and arm as a single dynamic entity, this system achieves precise trajectory tracking and force interaction. The project spans from mathematical formulation (MJPC) to a decoupled simulation architecture and sim-to-real deployment on PX4 hardware.
+These notes document the early prototype. I modeled the quadrotor and its arm as a single system in simulation. The initial flight tests below used a quadrotor without the arm. The [subsequent study](https://eecentricwbc.github.io/) evaluates the complete system on hardware.
 
 - **Role:** Lead Researcher & System Architect
 - **Tech Stack:** MuJoCo MJPC, Crocoddyl, Pinocchio, PX4 Autopilot, ROS, C++, Python

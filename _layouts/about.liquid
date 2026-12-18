@@ -1,80 +1,175 @@
----
-layout: default
----
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include metadata.liquid %}
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-11%2058%2058%22%3E%3Crect%20x%3D%220%22%20y%3D%22-11%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2212%22%20fill%3D%22%23fffefa%22%2F%3E%3Cpath%20d%3D%22M29%2018C39%203.5%2044.5%202.8%2049%206C56.5%2011.5%2049%2025%2038.5%2023C28.5%2021%2024.5%2011.7%2015%2013C3.5%2014.5%201%2028%209.5%2030C16%2031.5%2022%2027.5%2029%2018Z%22%20stroke%3D%22%2300685f%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2243.6%22%20cy%3D%225.2%22%20r%3D%225%22%20fill%3D%22%23d66236%22%2F%3E%3C%2Fsvg%3E"
+    >
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:title" content="{{ site.first_name }} {{ site.last_name }} · Robotics">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ page.profile.image | prepend: '/assets/img/' | absolute_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url | bust_file_cache }}">
+    <script>
+      try {
+        const theme = localStorage.getItem('profile-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body id="about">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="mark" href="#about" aria-label="Qingxin Wang, back to top">
+          <svg viewBox="0 0 58 36" width="58" height="36" fill="none" aria-hidden="true">
+            <path d="M29 18C39 3.5 44.5 2.8 49 6C56.5 11.5 49 25 38.5 23C28.5 21 24.5 11.7 15 13C3.5 14.5 1 28 9.5 30C16 31.5 22 27.5 29 18Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="43.6" cy="5.2" r="4.5" fill="#d66236" stroke="var(--paper)" stroke-width="1.6"/>
+          </svg>
+        </a>
+        <nav aria-label="On this page">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+        </nav>
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="moon" d="M20.6 14A9 9 0 0 1 10 3.4 8.8 8.8 0 1 0 20.6 14Z"/>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+            </g>
+          </svg>
+        </button>
       </div>
-    {% endif %}
+    </header>
 
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+    <main class="wrap" id="main">
+      <div class="intro">
+        <h1>
+          {{ site.first_name }}
+          {{ site.last_name }}
+          <span lang="zh-Hans">{{ page.name_zh }}</span>
+        </h1>
+        <div class="portrait">
+          {% include profile-image.liquid file=page.profile.image alt="Qingxin Wang" loading="eager" sizes="(max-width: 650px) 90px, 240px" %}
+        </div>
+        <div class="bio">
+          {{ content }}
+          <div class="contacts">
+            <a href="mailto:{{ site.data.socials.email | encode_email }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                <path d="m3 6 9 7 9-7"/>
+              </svg>
+              {{ site.data.socials.email }}
+            </a>
+            <a href="https://github.com/{{ site.data.socials.github_username }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 20c-4 1.3-4-2-6-2.5m12 4v-3.4a3 3 0 0 0-.9-2.3c3-.35 6.2-1.5 6.2-6.7A5 5 0 0 0 19 5.6a4.6 4.6 0 0 0-.1-3.4S17.8 1.8 15 3.5a13 13 0 0 0-6 0C6.2 1.8 5.1 2.2 5.1 2.2A4.6 4.6 0 0 0 5 5.6a5 5 0 0 0-1.3 3.5c0 5.2 3.2 6.35 6.2 6.7a3 3 0 0 0-.9 2.3v3.4"/>
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
       </div>
-    {% endif %}
 
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+      <section id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Selected research</h2>
+        {% for item in site.data.research %}
+          <article class="study">
+            {% include profile-image.liquid file=item.image alt=item.alt sizes="(max-width: 650px) 93vw, 270px" loading="eager" %}
+            <div>
+              <p class="meta">
+                {{ item.role }}
+                <span>·</span> {{ item.status }}
+              </p>
+              <h3>
+                {% if item.website %}
+                  <a href="{{ item.website }}" rel="noreferrer">{{ item.title }}</a>
+                {% else %}
+                  {{ item.title }}
+                {% endif %}
+              </h3>
+              <p>{{ item.summary }}</p>
+              <div class="links">
+                {% if item.website %}
+                  <a class="paper-link" href="{{ item.website }}" rel="noreferrer">Project page <span aria-hidden="true">↗</span></a>
+                {% endif %}
+                {% if item.paper %}
+                  <a href="{{ item.paper }}" rel="noreferrer">PDF <span aria-hidden="true">↗</span></a>
+                {% endif %}
+                <button class="expand" type="button" aria-expanded="false" aria-controls="experiment-{{ forloop.index }}" hidden>
+                  Experiment details
+                </button>
+                <div class="experiment" id="experiment-{{ forloop.index }}">
+                  <p>{{ item.details }}</p>
+                  {% if item.project %}
+                    {% assign prototype = site.projects | where: 'slug', item.project | first %}
+                    <a class="notes" href="{{ prototype.url | relative_url }}">
+                      {{- item.link_text }}
+                      <span aria-hidden="true">↗</span></a
+                    >
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">RoboMaster projects</h2>
+        <div class="pair">
+          {% assign builds = site.projects | where: 'category', 'robomaster' | sort: 'importance' %}
+          {% for project in builds %}
+            {% assign file = project.img | split: '/' | last %}
+            <article class="build">
+              <a href="{{ project.url | relative_url }}">
+                {% include profile-image.liquid file=file alt=project.image_alt sizes="(max-width: 650px) 93vw, 460px" %}
+                <p class="meta">{{ project.season }}</p>
+                <h3>
+                  {{ project.title }}
+                  <span aria-hidden="true">↗</span>
+                </h3>
+              </a>
+              <p>{{ project.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience &amp; education</h2>
+        {% for entry in site.data.experience %}
+          <article class="position">
+            <div>
+              <h3>{{ entry.place }}</h3>
+              <p>{{ entry.role }}</p>
+            </div>
+            <p class="dates">{{ entry.dates }}</p>
+            {% if entry.detail %}
+              <p class="detail">{{ entry.detail }}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </section>
+    </main>
+    <footer class="wrap">
+      <span
+        >© {{ site.time | date: '%Y' }}
+        {{ site.first_name }}
+        {{ site.last_name -}}
+      </span>
+      <a href="#about">Back to top ↑</a>
+    </footer>
+    <script src="{{ '/assets/js/profile.js' | relative_url | bust_file_cache }}"></script>
+  </body>
+</html>

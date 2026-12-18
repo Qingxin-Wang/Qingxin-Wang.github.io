@@ -1,13 +1,13 @@
 ---
 layout: page
-title: Teleoperation Manipulation Framework
-description: A real-time teleoperation interface for robotic arm for RoboMaster 2024/2025, Peiyang Robot
+title: Seven-Axis Arm Teleoperation
+description: I implemented analytical inverse kinematics and Cartesian impedance control on an STM32. The control loop ran at 150 Hz and let the arm yield on contact during assembly.
 img: assets/img/engineer.jpg
 importance: 3
-category: work
+category: robomaster
+season: RoboMaster 2024–2025
+image_alt: The engineering robot with its articulated arm raised
 ---
-
-# 🎮 Teleoperation Manipulation Framework
 
 > **Project Overview:** High-frequency compliant teleoperation stack for RoboMaster assembly tasks, combining impedance control with analytical IK on resource-limited hardware.
 

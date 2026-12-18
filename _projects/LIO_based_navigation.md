@@ -1,14 +1,14 @@
 ---
 layout: page
-title: LIO based Navigation Framework
-description: RoboMaster Sentry 2025 navigation stack based on Point-LIO + Hybrid A*
+title: Autonomous Sentry Navigation
+description: I combined Point-LIO odometry with Hybrid A* planning so the robot could navigate slopes and tunnels. Scan matching helped it recover when it lost track of its position.
 img: assets/img/sentry.jpg
 importance: 2
-category: work
+category: robomaster
+season: RoboMaster 2025
+image_alt: The autonomous Sentry robot on the competition floor
 giscus_comments: false
 ---
-
-# 🤖 RoboMaster Sentry 2025: Robust Navigation & Localization System Design
 
 > **Project Overview**: Designed a comprehensive navigation solution based on **Point-LIO** and **Hybrid A\*** to address localization drift in high-speed, dynamic environments. Achieved centimeter-level accuracy and resolved robustness issues present in traditional schemes for the Sentry robot.
 

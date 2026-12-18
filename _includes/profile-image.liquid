@@ -1,0 +1,17 @@
+{% assign file = include.file | prepend: '/assets/img/' %}
+{% assign stem = file | split: '.' | first %}
+<picture>
+  {% if site.imagemagick.enabled %}
+    <source
+      type="image/webp"
+      srcset="{{ stem | relative_url }}-480.webp 480w, {{ stem | relative_url }}-800.webp 800w"
+      sizes="{{ include.sizes }}"
+    >
+  {% endif %}
+  <img
+    src="{{ file | relative_url }}"
+    alt="{{ include.alt | escape }}"
+    loading="{{ include.loading | default: 'lazy' }}"
+    decoding="async"
+  >
+</picture>

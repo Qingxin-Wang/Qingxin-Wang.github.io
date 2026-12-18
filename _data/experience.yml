@@ -1,0 +1,13 @@
+- place: Wuji Technology
+  role: Reinforcement Learning Intern
+  dates: Oct 2026 – Present
+
+- place: MARS Lab, Tsinghua University
+  role: Research Assistant
+  dates: Mar 2025 – Sep 2026
+  detail: I integrated LiDAR and inertial feedback with PX4 flight control and arm motor commands. I also co-developed DS-GRPO for adapting robot policies.
+
+- place: Tianjin University
+  role: B.E. in Measurement and Control Technology and Instruments
+  dates: Sep 2022 – Jun 2026
+  detail: With the Peiyang Robotics Team, I built control and navigation software for RoboMaster competitions.
