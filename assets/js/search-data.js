@@ -4,12 +4,19 @@ const ninja = document.querySelector('ninja-keys');
 // add the home and posts menu items
 ninja.data = [{
     id: "nav-about",
-    title: "about",
+    title: "About",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "post-a-post-with-plotly-js",
+  },{id: "nav-projects",
+          title: "Projects",
+          description: "Technical notes and demonstrations from my aerial manipulation and RoboMaster projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "post-a-post-with-plotly-js",
         
           title: "a post with plotly.js",
         
@@ -366,24 +373,19 @@ ninja.data = [{
             },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
           title: 'A simple inline announcement with Markdown emoji! :sparkles: :smile:',
           description: "",
-          section: "News",},{id: "projects-hybrid-manipulation-platform",
-          title: 'Hybrid Manipulation Platform',
-          description: "Unified control stack for aerial manipulation and embedded sensing.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/10_project/";
-            },},{id: "projects-efficient-whole-body-mpc-for-aerial-manipulation",
-          title: 'Efficient Whole-Body MPC for Aerial Manipulation',
-          description: "Unified whole-body control with sim-to-real deployment validation",
+          section: "News",},{id: "projects-whole-body-mpc-for-aerial-manipulation",
+          title: 'Whole-Body MPC for Aerial Manipulation',
+          description: "Early prototype notes on coupled simulation, PX4 integration and flight tests without the arm.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/Aerial_Manipulation/";
-            },},{id: "projects-lio-based-navigation-framework",
-          title: 'LIO based Navigation Framework',
-          description: "RoboMaster Sentry 2025 navigation stack based on Point-LIO + Hybrid A*",
+            },},{id: "projects-autonomous-sentry-navigation",
+          title: 'Autonomous Sentry Navigation',
+          description: "I combined Point-LIO odometry with Hybrid A* planning so the robot could navigate slopes and tunnels. Scan matching helped it recover when it lost track of its position.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/LIO_based_navigation/";
-            },},{id: "projects-teleoperation-manipulation-framework",
-          title: 'Teleoperation Manipulation Framework',
-          description: "A real-time teleoperation interface for robotic arm for RoboMaster 2024/2025, Peiyang Robot",
+            },},{id: "projects-seven-axis-arm-teleoperation",
+          title: 'Seven-Axis Arm Teleoperation',
+          description: "I implemented analytical inverse kinematics and Cartesian impedance control on an STM32. The control loop ran at 150 Hz and let the arm yield on contact during assembly.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/Teleoperation/";
             },},{
