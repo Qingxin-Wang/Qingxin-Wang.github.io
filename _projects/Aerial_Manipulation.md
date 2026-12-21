@@ -8,7 +8,7 @@ category: work
 related_publications: false
 ---
 
-These notes document the early prototype. I modeled the quadrotor and its arm as a single system in simulation. The initial flight tests below used a quadrotor without the arm. The [subsequent study](https://eecentricwbc.github.io/) evaluates the complete system on hardware.
+These notes document the early prototype. I modeled the quadrotor and its arm as a single system in simulation. The initial flight tests below used a quadrotor without the arm. The subsequent study evaluates the complete system on hardware.
 
 - **Role:** Lead Researcher & System Architect
 - **Tech Stack:** MuJoCo MJPC, Crocoddyl, Pinocchio, PX4 Autopilot, ROS, C++, Python
