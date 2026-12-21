@@ -1,6 +1,6 @@
 - title: End-Effector-Centric Whole-Body Predictive Control for Quadrotor Aerial Manipulation
-  authors: "**Qingxin Wang**, Guanqi He, Chenyang Sun, Muqing Cao, Hang Zhao"
-  status: Under review
+  authors: ""
+  status: First author · Under review
   image: aerial-tracking.png
   alt: A quadrotor moving its arm toward a wall, with successive arm positions overlaid
   summary: Moving a robotic arm shifts the drone carrying it. I built a controller that plans both motions together, reducing end-effector tracking error by 12.5–19.3% in flight tests.
