@@ -5,8 +5,6 @@
   alt: A quadrotor moving its arm toward a wall, with successive arm positions overlaid
   summary: Moving a robotic arm shifts the drone carrying it. I built a controller that plans both motions together, reducing end-effector tracking error by 12.5–19.3% in flight tests.
   details: The controller replans at 25 Hz and sends commands at 100 Hz using LiDAR and inertial feedback. Compared with a model predictive controller that treats the arm kinematically, it reduced end-effector position RMSE by 76.8–81.0% in simulation and 12.5–19.3% on hardware.
-  website: https://eecentricwbc.github.io/
-  paper: https://eecentricwbc.github.io/static/pdf/paper.pdf
   project: Aerial_Manipulation
   link_text: Prototype notes
 
