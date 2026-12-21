@@ -87,10 +87,6 @@
           <article class="study">
             {% include profile-image.liquid file=item.image alt=item.alt sizes="(max-width: 650px) 93vw, 270px" loading="eager" %}
             <div>
-              <p class="meta">
-                {{ item.role }}
-                <span>·</span> {{ item.status }}
-              </p>
               <h3>
                 {% if item.website %}
                   <a href="{{ item.website }}" rel="noreferrer">{{ item.title }}</a>
@@ -98,6 +94,8 @@
                   {{ item.title }}
                 {% endif %}
               </h3>
+              <div class="authors">{{ item.authors | markdownify }}</div>
+              <p class="meta">{{ item.status }}</p>
               <p>{{ item.summary }}</p>
               <div class="links">
                 {% if item.website %}

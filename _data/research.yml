@@ -1,5 +1,5 @@
 - title: End-Effector-Centric Whole-Body Predictive Control for Quadrotor Aerial Manipulation
-  role: First author
+  authors: "**Qingxin Wang**, Guanqi He, Chenyang Sun, Muqing Cao, Hang Zhao"
   status: Under review
   image: aerial-tracking.png
   alt: A quadrotor moving its arm toward a wall, with successive arm positions overlaid
@@ -9,7 +9,7 @@
   link_text: Prototype notes
 
 - title: "DS-GRPO: Noise-Space Adaptation of Diffusion Policies with Action-Space Verification"
-  role: Second author
+  authors: "Siqiao Huang, **Qingxin Wang**, Wentao Zhang, Guanqi He, Guanchen Chu, Yulin Zhang, Hang Zhao"
   status: Accepted at ICLR 2027
   paper: https://arxiv.org/abs/2612.30695
   image: ds-grpo.png
