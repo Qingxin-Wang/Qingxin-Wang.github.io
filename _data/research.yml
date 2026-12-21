@@ -11,6 +11,7 @@
 - title: "DS-GRPO: Noise-Space Adaptation of Diffusion Policies with Action-Space Verification"
   role: Second author
   status: Accepted at ICLR 2027
+  paper: https://arxiv.org/abs/2612.30695
   image: ds-grpo.png
   alt: A two-arm robot reaching for a container beside a blue basket
   summary: We trained a small policy to select the initial noise for a frozen diffusion model. Scoring the resulting actions against demonstrations raised average success from 20.0% to 41.3% across 89 LIBERO-90 tasks.
